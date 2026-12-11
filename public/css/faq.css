@@ -690,6 +690,67 @@ html {
     display: block;
 }
 
+/* App screenshots: phone-shaped, centred and kept small so they read as a phone, not a banner.
+   Several figures in a row sit side by side and wrap on narrow screens. */
+.faq-shots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin: 18px 0 20px;
+}
+
+.faq-shot {
+    margin: 0;
+    flex: 0 1 220px;
+    max-width: 240px;
+    text-align: center;
+}
+
+.faq-shot img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 22px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    background: #fff;
+}
+
+.faq-shot figcaption {
+    margin-top: 8px;
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: #64748b;
+}
+
+/* A single figure is a little larger */
+.faq-shots > .faq-shot:only-child {
+    flex-basis: 260px;
+    max-width: 280px;
+}
+
+/* On phones, show two screenshots per row so an article is not one long column of images */
+@media (max-width: 600px) {
+    .faq-shots {
+        gap: 12px;
+    }
+
+    .faq-shot {
+        flex: 0 1 calc(50% - 6px);
+        max-width: calc(50% - 6px);
+    }
+
+    .faq-shot img {
+        border-radius: 16px;
+    }
+
+    .faq-shots > .faq-shot:only-child {
+        flex-basis: 62%;
+        max-width: 62%;
+    }
+}
+
 /* Callout highlight banners */
 .faq-callout-banner {
     background: #f8fafc;
