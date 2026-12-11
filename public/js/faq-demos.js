@@ -26,9 +26,18 @@
 (function () {
     'use strict';
 
-    const LOGO = '/img/favicon.png';
+    // Where the site lives (it may be served from a folder, e.g. example.com/shopkite/):
+    // worked out from this script's own address, so image paths work anywhere.
+    const BASE = (() => {
+        const src = document.currentScript && document.currentScript.src;
+        const m = src && src.match(/^(.*\/)js\/faq-demos\.js/);
+        return m ? m[1] : '/';
+    })();
+    // Screens are written with root paths (/img/…); this points them at BASE
+    const fixPaths = (html) => BASE === '/' ? html : html.replace(/(["'(])\/img\//g, `$1${BASE}img/`);
+    const LOGO = BASE + 'img/favicon.png';
     // The app's success animation (shopkite_load_animation.riv, "Complete Check Dark"), as a GIF
-    const TICK = '/img/faq/demo/success-check.gif';
+    const TICK = BASE + 'img/faq/demo/success-check.gif';
     const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // ── The app's icon font (assets/fonts/shopkite-icons-52-v1.ttf) ────────────
@@ -756,7 +765,7 @@
         mount(html, enter, animate) {
             const scene = document.createElement('div');
             scene.className = 'fd-scene';
-            scene.innerHTML = html;
+            scene.innerHTML = fixPaths(html);
             const old = [...this.screen.querySelectorAll('.fd-scene')];
             this.screen.insertBefore(scene, this.finger);
             if (animate && enter && enter !== 'none' && !reduceMotion) {
