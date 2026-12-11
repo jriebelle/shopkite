@@ -5,6 +5,28 @@
 
 @section('extra_css')
 <link rel="stylesheet" href="{{ asset('css/faq.css') }}?v={{ filemtime(public_path('css/faq.css')) }}">
+<style>
+    /* Animated walkthroughs only play on the public FAQ page; here they show as a labelled block. */
+    .faq-demo {
+        margin: 14px 0;
+        padding: 14px 16px;
+        border: 1px dashed #f3a774;
+        border-radius: 12px;
+        background: #fff7f2;
+        color: #c2560c;
+        font: 600 13px/1.4 "Roboto", sans-serif;
+        user-select: none;
+    }
+
+    .faq-demo::before {
+        content: "▶ " attr(aria-label) " (" attr(data-demo) ")";
+    }
+
+    .faq-demo noscript,
+    .faq-demo p {
+        display: none;
+    }
+</style>
 @endsection
 
 @section('content')
