@@ -27,6 +27,7 @@
         </div>
         <div class="footer-col links-col">
             <a href="{{ route('faq') }}">FAQs</a>
+            <a href="{{ route('support') }}">Support</a>
             <a href="#">Video Tutorial</a>
             <a href="#">Download for Android</a>
             <a href="#">Download for iOS</a>

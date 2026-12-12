@@ -1004,3 +1004,13 @@ mark.faq-search-highlight,
         flex: 0 0 auto;
     }
 }
+
+/* Link to the Support page beside "Get Help From A Human" */
+.faq-support-link {
+    display: inline-block;
+    margin-left: 14px;
+    color: #ff6600;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}

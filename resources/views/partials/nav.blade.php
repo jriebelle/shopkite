@@ -31,6 +31,7 @@
                 <a href="{{ route('store') }}" class="nav-item {{ request()->routeIs('store', 'store.*') ? 'nav-active' : '' }}" data-text="Visit our store"><span>Visit our store</span></a>
                 <a href="{{ route('pricing') }}" class="nav-item {{ request()->routeIs('pricing') ? 'nav-active' : '' }}" data-text="Pricing"><span>Pricing</span></a>
                 <a href="{{ route('faq') }}" class="nav-item {{ request()->routeIs('faq') ? 'nav-active' : '' }}" data-text="FAQs"><span>FAQs</span></a>
+                <a href="{{ route('support') }}" class="nav-item {{ request()->routeIs('support') ? 'nav-active' : '' }}" data-text="Support"><span>Support</span></a>
                 <a href="{{ route('ibr') }}" class="nav-item {{ request()->routeIs('ibr') ? 'nav-active' : '' }}" data-text="IBR"><span>Intelligent Business Report</span><span class="nav-item-pill">new</span></a>
                 <a href="{{ route('invoice') }}" class="nav-item {{ request()->routeIs('invoice') ? 'nav-active' : '' }}" data-text="Invoice Generator"><span>Free Invoice Generator</span><span class="nav-item-pill">new</span></a>
                 <a href="{{ route('devices') }}" class="nav-item {{ request()->routeIs('devices') ? 'nav-active' : '' }}" data-text="Devices"><span>Recommended Devices</span></a>

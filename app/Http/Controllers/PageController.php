@@ -36,6 +36,11 @@ class PageController extends Controller
         return view('pages.handbook');
     }
 
+    public function support()
+    {
+        return view('pages.support');
+    }
+
     public function privacy()
     {
         return view('pages.privacy');
